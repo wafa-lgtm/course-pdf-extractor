@@ -1,6 +1,6 @@
 {
   "sourceSite": "https://yousra1991.github.io/Course_materials_yousra_izountar/",
-  "generatedAt": "2026-12-03T15:50:27.708627+00:00",
+  "generatedAt": "2026-12-03T16:38:52.063710+00:00",
   "totalCount": 34,
   "items": [
     {
@@ -37,7 +37,7 @@
       "title": "Lab 1 – Installation & first collection",
       "sourceUrl": "https://yousra1991.github.io/Course_materials_yousra_izountar/Labs/nosql/lab1.html",
       "pdfPath": "pdfs/M2_ASD/NoSQL_Databases/Labs/01_Lab_1_Installation_first_collection.pdf",
-      "sizeBytes": 404474
+      "sizeBytes": 403899
     },
     {
       "specialty": "M2 ASD",
@@ -127,7 +127,7 @@
       "title": "Lecture 1 – Introduction and History",
       "sourceUrl": "https://yousra1991.github.io/Course_materials_yousra_izountar/lectures/HCI/lecture1.html",
       "pdfPath": "pdfs/L3_ISIL/Human-Computer_Interaction_HCI/Lectures/01_Lecture_1_Introduction_and_History.pdf",
-      "sizeBytes": 6470098
+      "sizeBytes": 6470064
     },
     {
       "specialty": "L3 ISIL",
@@ -136,7 +136,7 @@
       "title": "Lecture 2 – General Ergonomics Theories",
       "sourceUrl": "https://yousra1991.github.io/Course_materials_yousra_izountar/lectures/HCI/lecture2.html",
       "pdfPath": "pdfs/L3_ISIL/Human-Computer_Interaction_HCI/Lectures/02_Lecture_2_General_Ergonomics_Theories.pdf",
-      "sizeBytes": 928086
+      "sizeBytes": 928088
     },
     {
       "specialty": "L3 ISIL",
@@ -145,7 +145,7 @@
       "title": "Lecture 3 – Design of HCI",
       "sourceUrl": "https://yousra1991.github.io/Course_materials_yousra_izountar/lectures/HCI/lecture3.html",
       "pdfPath": "pdfs/L3_ISIL/Human-Computer_Interaction_HCI/Lectures/03_Lecture_3_Design_of_HCI.pdf",
-      "sizeBytes": 712735
+      "sizeBytes": 712335
     },
     {
       "specialty": "L3 ISIL",
@@ -154,7 +154,7 @@
       "title": "Lecture 4 – Interfaces and Human–Computer Interactions with Mock-ups",
       "sourceUrl": "https://yousra1991.github.io/Course_materials_yousra_izountar/lectures/HCI/lecture4.html",
       "pdfPath": "pdfs/L3_ISIL/Human-Computer_Interaction_HCI/Lectures/04_Lecture_4_Interfaces_and_Human_Computer_Interactions_with_Mock-ups.pdf",
-      "sizeBytes": 2861304
+      "sizeBytes": 2860951
     },
     {
       "specialty": "L3 ISIL",
@@ -253,7 +253,9 @@
       "title": "Tutorial 1 – Introduction and History of HCI",
       "sourceUrl": "https://yousra1991.github.io/Course_materials_yousra_izountar/Tutos/HCI/Tuto1.html",
       "pdfPath": "pdfs/L3_ISIL/Human-Computer_Interaction_HCI/Tutorials/01_Tutorial_1_Introduction_and_History_of_HCI.pdf",
-      "sizeBytes": 256251
+      "sizeBytes": 256251,
+      "solutionsPdfPath": "pdfs/L3_ISIL/Human-Computer_Interaction_HCI/Tutorials/01_Tutorial_1_Introduction_and_History_of_HCI_Solutions.pdf",
+      "solutionsSizeBytes": 329561
     },
     {
       "specialty": "L3 ISIL",
@@ -262,7 +264,9 @@
       "title": "Tutorial 2 – General Ergonomics Theories",
       "sourceUrl": "https://yousra1991.github.io/Course_materials_yousra_izountar/Tutos/HCI/Tuto2.html",
       "pdfPath": "pdfs/L3_ISIL/Human-Computer_Interaction_HCI/Tutorials/02_Tutorial_2_General_Ergonomics_Theories.pdf",
-      "sizeBytes": 3531339
+      "sizeBytes": 3531339,
+      "solutionsPdfPath": "pdfs/L3_ISIL/Human-Computer_Interaction_HCI/Tutorials/02_Tutorial_2_General_Ergonomics_Theories_Solutions.pdf",
+      "solutionsSizeBytes": 3779065
     },
     {
       "specialty": "L3 ISIL",
@@ -271,7 +275,9 @@
       "title": "Tutorial 3 – Design of HCI",
       "sourceUrl": "https://yousra1991.github.io/Course_materials_yousra_izountar/Tutos/HCI/Tuto3.html",
       "pdfPath": "pdfs/L3_ISIL/Human-Computer_Interaction_HCI/Tutorials/03_Tutorial_3_Design_of_HCI.pdf",
-      "sizeBytes": 181390
+      "sizeBytes": 181390,
+      "solutionsPdfPath": "pdfs/L3_ISIL/Human-Computer_Interaction_HCI/Tutorials/03_Tutorial_3_Design_of_HCI_Solutions.pdf",
+      "solutionsSizeBytes": 192181
     },
     {
       "specialty": "L3 ISIL",
@@ -280,7 +286,9 @@
       "title": "Tutorial 4 – Interfaces and Human–Computer Interactions with Mockups",
       "sourceUrl": "https://yousra1991.github.io/Course_materials_yousra_izountar/Tutos/HCI/Tuto4.html",
       "pdfPath": "pdfs/L3_ISIL/Human-Computer_Interaction_HCI/Tutorials/04_Tutorial_4_Interfaces_and_Human_Computer_Interactions_with_Mockups.pdf",
-      "sizeBytes": 328574
+      "sizeBytes": 328574,
+      "solutionsPdfPath": "pdfs/L3_ISIL/Human-Computer_Interaction_HCI/Tutorials/04_Tutorial_4_Interfaces_and_Human_Computer_Interactions_with_Mockups_Solutions.pdf",
+      "solutionsSizeBytes": 372493
     },
     {
       "specialty": "L3 ISIL",
@@ -289,7 +297,9 @@
       "title": "Tutorial 5.1 – Evaluation of HCI: Bastien and Scapin Criteria",
       "sourceUrl": "https://yousra1991.github.io/Course_materials_yousra_izountar/Tutos/HCI/Tuto5_1.html",
       "pdfPath": "pdfs/L3_ISIL/Human-Computer_Interaction_HCI/Tutorials/05_Tutorial_5.1_Evaluation_of_HCI_Bastien_and_Scapin_Criteria.pdf",
-      "sizeBytes": 287616
+      "sizeBytes": 287616,
+      "solutionsPdfPath": "pdfs/L3_ISIL/Human-Computer_Interaction_HCI/Tutorials/05_Tutorial_5.1_Evaluation_of_HCI_Bastien_and_Scapin_Criteria_Solutions.pdf",
+      "solutionsSizeBytes": 277976
     },
     {
       "specialty": "L3 ISIL",

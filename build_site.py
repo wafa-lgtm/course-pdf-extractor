@@ -105,9 +105,11 @@ def build_site(
     retries: int = 3,
     timeout_ms: int = 30_000,
     with_solutions: bool = False,
+    access_code: str | None = None,
 ) -> Path:
     """Export all discovered public pages to PDFs and write ``docs/manifest.json``."""
-    access_code = prompt_access_code(skip_solutions=not with_solutions)
+    if access_code is None:
+        access_code = prompt_access_code(skip_solutions=not with_solutions)
     pdfs_root = docs_dir / "pdfs"
     pdfs_root.mkdir(parents=True, exist_ok=True)
     manifest_items: list[dict] = []
