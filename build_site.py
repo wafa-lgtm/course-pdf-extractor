@@ -17,7 +17,15 @@ from urllib.parse import urljoin
 
 from playwright.sync_api import Page, sync_playwright
 
-from extractor import DEFAULT_URL, export_pdf, wait_for_page_ready, with_retries
+from extractor import (
+    DEFAULT_URL,
+    InvalidAccessCodeError,
+    export_pdf,
+    prompt_access_code,
+    unlock_and_expand_solutions,
+    wait_for_page_ready,
+    with_retries,
+)
 
 logger = logging.getLogger("build_site")
 logging.basicConfig(
@@ -96,8 +104,10 @@ def build_site(
     paper_format: str = "A4",
     retries: int = 3,
     timeout_ms: int = 30_000,
+    with_solutions: bool = False,
 ) -> Path:
     """Export all discovered public pages to PDFs and write ``docs/manifest.json``."""
+    access_code = prompt_access_code(skip_solutions=not with_solutions)
     pdfs_root = docs_dir / "pdfs"
     pdfs_root.mkdir(parents=True, exist_ok=True)
     manifest_items: list[dict] = []
@@ -128,36 +138,54 @@ def build_site(
                 stem = f"{entry['index']:02d}_{sanitize_segment(entry['title'])}"
                 rel_pdf = (rel_dir / f"{stem}.pdf").as_posix()
                 out_pdf = docs_dir / rel_pdf
+                rel_sol_pdf = (rel_dir / f"{stem}_Solutions.pdf").as_posix()
+                out_sol_pdf = docs_dir / rel_sol_pdf
 
-                def render_one(url: str = entry["sourceUrl"], dest: Path = out_pdf) -> None:
+                def render_one(
+                    url: str = entry["sourceUrl"],
+                    dest: Path = out_pdf,
+                    sol_dest: Path = out_sol_pdf,
+                ) -> bool:
                     ctx = browser.new_context(viewport={"width": 1280, "height": 900})
                     page = ctx.new_page()
+                    has_solutions = False
                     try:
                         logger.info("Exporting %s -> %s", entry["title"], dest)
                         page.goto(url, wait_until="domcontentloaded", timeout=timeout_ms)
                         wait_for_page_ready(page)
                         export_pdf(page, dest, paper_format)
+                        if access_code:
+                            try:
+                                if unlock_and_expand_solutions(page, access_code, timeout_ms):
+                                    export_pdf(page, sol_dest, paper_format)
+                                    has_solutions = True
+                                    logger.info("Exported solutions -> %s", sol_dest)
+                            except InvalidAccessCodeError as exc:
+                                logger.warning("Access code rejected for %s: %s", entry["title"], exc)
                     finally:
                         ctx.close()
+                    return has_solutions
 
-                with_retries(
+                has_sol = with_retries(
                     render_one,
                     retries=retries,
                     description=f"Export {entry['title']}",
                 )
 
                 size_bytes = out_pdf.stat().st_size
-                manifest_items.append(
-                    {
-                        "specialty": entry["specialty"],
-                        "module": entry["module"],
-                        "material": entry["material"],
-                        "title": entry["title"],
-                        "sourceUrl": entry["sourceUrl"],
-                        "pdfPath": rel_pdf,
-                        "sizeBytes": size_bytes,
-                    }
-                )
+                item_record: dict = {
+                    "specialty": entry["specialty"],
+                    "module": entry["module"],
+                    "material": entry["material"],
+                    "title": entry["title"],
+                    "sourceUrl": entry["sourceUrl"],
+                    "pdfPath": rel_pdf,
+                    "sizeBytes": size_bytes,
+                }
+                if has_sol and out_sol_pdf.exists():
+                    item_record["solutionsPdfPath"] = rel_sol_pdf
+                    item_record["solutionsSizeBytes"] = out_sol_pdf.stat().st_size
+                manifest_items.append(item_record)
         finally:
             browser.close()
 
@@ -180,6 +208,11 @@ def main() -> int:
     parser.add_argument("--docs-dir", type=Path, default=Path("docs"))
     parser.add_argument("--format", default="A4")
     parser.add_argument("--retries", type=int, default=3)
+    parser.add_argument(
+        "--with-solutions",
+        action="store_true",
+        help="Prompt for the teacher access code and also export *_Solutions.pdf files.",
+    )
     args = parser.parse_args()
 
     build_site(
@@ -187,6 +220,7 @@ def main() -> int:
         docs_dir=args.docs_dir,
         paper_format=args.format,
         retries=args.retries,
+        with_solutions=args.with_solutions,
     )
     return 0
 

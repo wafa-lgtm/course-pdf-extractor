@@ -208,6 +208,23 @@
     .btn-secondary:hover {
       background: var(--surface-hover);
     }
+    .btn-solutions {
+      background: #059669;
+      color: #fff;
+      flex: 1 1 100%;
+    }
+    .btn-solutions:hover {
+      background: #047857;
+    }
+    .btn-code {
+      background: #1e293b;
+      color: #fde68a;
+      border: 1px solid #f59e0b55;
+      flex: 1 1 100%;
+    }
+    .btn-code:hover {
+      background: #263449;
+    }
     .note {
       margin-top: 32px;
       padding: 16px;
@@ -327,6 +344,11 @@
             <a class="btn btn-primary" href="${item.pdfPath}" download>Download PDF</a>
             <a class="btn btn-secondary" href="${item.pdfPath}" target="_blank" rel="noopener">View</a>
             <a class="btn btn-secondary" href="${item.sourceUrl}" target="_blank" rel="noopener">Source</a>
+            ${item.solutionsPdfPath
+              ? `<a class="btn btn-solutions" href="${item.solutionsPdfPath}" download>Download Solutions PDF</a>`
+              : (item.material === 'Tutorials'
+                  ? `<a class="btn btn-code" href="${item.sourceUrl}" target="_blank" rel="noopener">Unlock Solutions (Code Required)</a>`
+                  : '')}
           </div>
         `;
         grid.appendChild(card);
