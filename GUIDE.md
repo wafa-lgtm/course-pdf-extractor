@@ -4,12 +4,9 @@
 
 It depends on how you share the project on GitHub:
 
-- **If you want them to just download the PDFs (Zero Setup):**
-  - By default, `.gitignore` excludes `HCI_Tutorials/` and `*.pdf`, so GitHub only stores the Python script.
-  - If you want classmates to **just find the PDFs on GitHub** without installing anything:
-    1. Run `extractor.py` locally to generate the PDFs.
-    2. Either upload the PDFs as a **GitHub Release** (recommended, keeps the repo clean) **or** remove `HCI_Tutorials/` and `*.pdf` from `.gitignore` and commit them.
-  - **Note on Solutions:** Only upload `*_Solutions.pdf` publicly if your teacher allows sharing unlocked solutions. Otherwise, share only the questions PDFs and let classmates unlock solutions locally with the teacher's code.
+- **If they only want to read the material (Zero Setup):**
+  - Send them to the teacher's website. This repository contains only the tool, not the PDFs.
+  - `.gitignore` excludes `*.pdf`. Do not publish course PDFs or unlocked solutions without the teacher's permission.
 
 - **If you want them to run the tool themselves (One-Time Setup):**
   - They install Python + Playwright once (takes ~2 minutes) and can extract any section or unlock solutions on their own computer.

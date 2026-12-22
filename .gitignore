@@ -5,3 +5,6 @@ __pycache__/
 HCI_Tutorials/
 .env
 .DS_Store
+
+# Course material belongs to its authors: never commit generated PDFs
+*.pdf

@@ -2,6 +2,8 @@
 
 A local Python + Playwright (Chromium) tool that navigates course material websites, extracts each tutorial page to a clean **questions-only PDF**, and—when given the teacher-provided access code at runtime—unlocks and expands the authorized solutions to save a separate **solutions PDF**.
 
+> **Course content:** this repository contains only the tool. The course material belongs to its authors, so generated PDFs are for personal study and are not committed or published here.
+
 ## How the Target Website Works
 
 Based on inspecting [Course Materials – Izountar Yousra](https://yousra1991.github.io/Course_materials_yousra_izountar/):
